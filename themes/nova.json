@@ -19,6 +19,9 @@
   "brightBlue": "#84BCE2",
   "brightPurple": "#B0A0D8",
   "brightCyan": "#72D0CF",
-  "brightWhite": "#DCE4F0"
+  "brightWhite": "#DCE4F0",
+  "diffAdd": "#203D3B",
+  "diffDelete": "#40262F",
+  "diffChange": "#242E40",
+  "diffText": "#2F3F54"
 }
-

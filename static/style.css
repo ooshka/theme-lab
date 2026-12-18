@@ -56,3 +56,4 @@ button.secondary { background: #202631; color: #c9d0dc; }
 .contrast.warn strong { color: #d6b977; }
 .hint { margin: 12px 0 0; color: #7f8aa0; font-size: 12px; }
 
+#diff-preview .terminal-body { min-height: 0; }

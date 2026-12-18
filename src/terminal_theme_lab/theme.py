@@ -26,6 +26,10 @@ COLOR_KEYS = (
     "brightPurple",
     "brightCyan",
     "brightWhite",
+    "diffAdd",
+    "diffDelete",
+    "diffChange",
+    "diffText",
 )
 
 HEX_COLOR = re.compile(r"^#[0-9A-Fa-f]{6}$")

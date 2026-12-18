@@ -2,13 +2,17 @@ const groups = {
   "Base surfaces": ["background", "foreground", "cursorColor", "selectionBackground"],
   "Normal ANSI": ["black", "red", "green", "yellow", "blue", "purple", "cyan", "white"],
   "Bright ANSI": ["brightBlack", "brightRed", "brightGreen", "brightYellow", "brightBlue", "brightPurple", "brightCyan", "brightWhite"],
+  "Diff surfaces": ["diffAdd", "diffDelete", "diffChange", "diffText"],
 };
+
+const terminalKeys = ["name", ...Object.entries(groups).filter(([group]) => group !== "Diff surfaces").flatMap(([, keys]) => keys)];
 
 const labels = {
   cursorColor: "Cursor", selectionBackground: "Selection",
   brightBlack: "Bright black", brightRed: "Bright red", brightGreen: "Bright green",
   brightYellow: "Bright yellow", brightBlue: "Bright blue", brightPurple: "Bright purple",
   brightCyan: "Bright cyan", brightWhite: "Bright white",
+  diffAdd: "Diff added", diffDelete: "Diff deleted", diffChange: "Diff changed line", diffText: "Diff changed text",
 };
 
 let original;
@@ -62,10 +66,11 @@ function updateColor(key, value) {
 }
 
 function renderPreview() {
-  document.querySelector("#terminal-preview").style.background = theme.background;
+  document.querySelectorAll(".terminal").forEach(node => node.style.background = theme.background);
   document.querySelector(".terminal-body").style.color = theme.foreground;
   document.querySelector(".selection").style.background = theme.selectionBackground;
   document.querySelector(".cursor").style.background = theme.cursorColor;
+  document.querySelectorAll("[data-bg]").forEach(node => node.style.background = theme[node.dataset.bg]);
   document.querySelectorAll("[data-color]").forEach(node => node.style.color = theme[node.dataset.color]);
 
   const ansi = [...groups["Normal ANSI"], ...groups["Bright ANSI"]];
@@ -77,6 +82,9 @@ function renderPreview() {
   document.querySelector("#contrast-results").innerHTML = checks.map(key => {
     const ratio = contrast(theme[key], theme.background);
     return `<div class="contrast ${ratio >= 4.5 ? "pass" : "warn"}"><strong>${ratio.toFixed(2)}:1</strong><span>${title(key)} / background</span></div>`;
+  }).join("") + groups["Diff surfaces"].map(key => {
+    const ratio = contrast(theme.brightBlack, theme[key]);
+    return `<div class="contrast ${ratio >= 3 ? "pass" : "warn"}"><strong>${ratio.toFixed(2)}:1</strong><span>Comment (bright black) / ${title(key).toLowerCase()}</span></div>`;
   }).join("");
 }
 
@@ -92,7 +100,8 @@ async function save() {
 
 function download() {
   theme.name = document.querySelector("#theme-name").value.trim();
-  const blob = new Blob([JSON.stringify(theme, null, 2) + "\n"], {type: "application/json"});
+  const scheme = Object.fromEntries(terminalKeys.map(key => [key, theme[key]]));
+  const blob = new Blob([JSON.stringify(scheme, null, 2) + "\n"], {type: "application/json"});
   const link = Object.assign(document.createElement("a"), {href: URL.createObjectURL(blob), download: "nova.windows-terminal.json"});
   link.click();
   URL.revokeObjectURL(link.href);

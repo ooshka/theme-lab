@@ -45,6 +45,15 @@
           </div>
         </section>
 
+        <section class="terminal panel" id="diff-preview">
+          <div class="terminal-bar"><span></span><span></span><span></span><strong>Diff surfaces</strong></div>
+          <div class="terminal-body">
+            <p data-bg="diffDelete"><span data-color="purple">local</span> <span data-color="foreground">width</span> <span data-color="cyan">=</span> <span data-color="yellow">80</span> <span data-color="brightBlack">-- removed line</span></p>
+            <p data-bg="diffAdd"><span data-color="purple">local</span> <span data-color="foreground">width</span> <span data-color="cyan">=</span> <span data-color="yellow">100</span> <span data-color="brightBlack">-- added line</span></p>
+            <p data-bg="diffChange"><span data-color="blue">render</span><span data-color="white">(</span><span data-color="green">"</span><span data-bg="diffText" data-color="green">changed</span><span data-color="green">"</span><span data-color="white">)</span> <span data-color="brightBlack">-- changed line</span></p>
+          </div>
+        </section>
+
         <section class="panel swatch-panel">
           <div class="section-heading"><h2>ANSI palette</h2><span id="status">Loading…</span></div>
           <div class="swatch-grid" id="swatches"></div>

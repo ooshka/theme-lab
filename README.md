@@ -36,7 +36,6 @@ Use an agent in the destination repository, providing `themes/nova.json` or `dis
 
 - **Windows Terminal:** copy the palette fields, excluding the `diff*` surfaces, into one object in the `schemes` array. The palette already uses Windows Terminal's field names; keep the scheme name `Nova`. **Download JSON** in the editor produces exactly that object.
 - **Neovim:** update only the `nova` palette table in `lua/user/theme.lua` (the `diff*` surfaces map to `diff_add`, `diff_delete`, `diff_change`, `diff_text`). That file is the single theme entrypoint and owns the stable mapping from palette roles to syntax, Treesitter, Markdown, diagnostics, and plugin highlights.
-- **Claude Code:** write `~/.claude/themes/nova.json` with `"name": "Nova"`, `"base": "dark"`, and `overrides` mapping `diffAdd` → `diffAdded` and `diffDelete` → `diffRemoved`. The word-level tokens `diffAddedWord` and `diffRemovedWord` are those two colors with each channel multiplied by 1.15, matching Neovim's CodeDiff `char_brightness`. Select it with `/theme`.
 
 Destination-specific behavior belongs at the destination. Do not add platform renderers here unless the shared palette schema itself needs to evolve.
 
